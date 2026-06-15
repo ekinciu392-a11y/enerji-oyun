@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enerji İmparatorluğu PRO+</title>
+
+<style>
+body{
+    font-family:Arial;
+    background:#0b1020;
+    color:white;
+    text-align:center;
+}
+
+.card{
+    background:#1c2a44;
+    margin:10px auto;
+    padding:15px;
+    width:320px;
+    border-radius:10px;
+}
+
+button{
+    padding:10px;
+    margin:5px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#00ffd5;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>⚡ Enerji İmparatorluğu PRO+</h1>
+
+<div class="card">
+💰 Para: <span id="money">150000</span><br>
+⚡ Enerji: <span id="energy">0</span>
+</div>
+
+<div class="card">
+<button onclick="buyWorker()">👷 İşçi Al (500$)</button>
+<button onclick="buyLab()">🔬 Araştırma Merkezi (5000$)</button>
+</div>
+
+<div class="card">
+👷 İşçi: <span id="workers">0</span><br>
+🔬 Laboratuvar: <span id="labs">0</span>
+</div>
+
+<div class="card">
+🏆 Global Sıralama Konsol Log
+</div>
+
+<script>
+let money = 150000;
+let energy = 0;
+
+let workers = 0;
+let labs = 0;
+
+// üretim
+function production(){
+    energy += workers * 2;
+    energy += labs * 10;
+
+    money += energy * 0.1; // enerji para kazandırır
+
+    update();
+}
+
+function buyWorker(){
+    if(money >= 500){
+        money -= 500;
+        workers++;
+        update();
+    }
+}
+
+function buyLab(){
+    if(money >= 5000){
+        money -= 5000;
+        labs++;
+        update();
+    }
+}
+
+function update(){
+    document.getElementById("money").innerText = Math.floor(money);
+    document.getElementById("energy").innerText = energy;
+    document.getElementById("workers").innerText = workers;
+    document.getElementById("labs").innerText = labs;
+}
+
+setInterval(production,1000);
+update();
+</script>
+
+</body>
+</html>
